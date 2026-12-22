@@ -229,6 +229,34 @@
      Purely a measuring switch: the overlay is DOM, so hiding it changes
      nothing the renderer does. */
   html.ch-noui #ui, html.ch-noui #boot { display: none !important; }
+
+  /* ---- ?flow=new: one caption, one task, nothing else on the glass ---- */
+  .one-fix #subtitle { bottom: 66px; width: max-content; max-width: min(66rem, 88vw); padding: 9px 22px; }
+  @media (max-height: 760px) {
+    .one-fix #subtitle { bottom: 47px; font-size: 16px; padding: 5px 18px; }
+    .one-fix #prompt { bottom: 8px !important; font-size: 14px !important; padding: 6px 16px !important; }
+  }
+  .one-fix #prompt {
+    bottom: 16px; padding: 8px 20px; color: #1c1813; background: #d9b45c; border-color: #d9b45c;
+    font: 600 16px/1.4 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; text-transform: none;
+  }
+  .one-fix #meters, .one-fix #ch-aff { display: none; }
+  .one-fix #btns > :not(#mute):not(#again) { display: none; }
+  .one-fix #step { left: 50%; margin-left: -260px; bottom: 28px; width: 520px; background: rgba(20,18,15,.88); }
+  .one-fix #step p { font-size: 17px; white-space: pre-line; color: #e2d9c6; } .one-fix #step .do { display: none; }
+  .one-fix #step { pointer-events: auto; } .one-fix #step h3 { font-size: 26px; }
+  .one-fix #step #again { margin-top: 18px; padding: 12px 30px; background: #d9b45c; color: #1c1813; font: 600 16px Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; text-transform: none; }
+
+  /* Level 3: one instruction, in a size and case people can read from a chair. */
+  #prompt { font-family: Inter, "Segoe UI", sans-serif; font-size: 17px; letter-spacing: .01em; text-transform: none;
+    color: #fff6e2; background: rgba(16,14,12,.82); border-color: rgba(201,162,74,.55); padding: 11px 22px; }
+  #toast { font-family: Inter, "Segoe UI", sans-serif; font-size: 16px; letter-spacing: 0; text-transform: none; }
+  body.reading #step { opacity: 0; }
+  body.comparing #subtitle { max-width: 520px; font-size: 17px; }
+  body.reading #prompt { bottom: 6px; padding: 6px 18px; font-size: 15px; }
+  body.reading #subtitle { bottom: auto; top: 74px; }
+  #step .do { display: none !important; }          /* the line at the bottom of the screen says it once */
+  #step h3 { font-size: 21px; } #step p { font-size: 15px; line-height: 1.5; color: #d8cfbd; }
 </style>
 <script>
   // Before first paint, so a shot never catches the card fading out.
@@ -236,8 +264,8 @@
     document.documentElement.classList.add('ch-noui');
   }
 </script>
-  <script type="module" crossorigin src="./assets/main-Cw89EMRz.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/ModuleApi-CyZTJvYi.js">
+  <script type="module" crossorigin src="./assets/main-B000XDln.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/ModuleApi-DpipI5Gy.js">
 </head>
 <body>
 <div id="boot">
